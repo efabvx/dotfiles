@@ -1,0 +1,27 @@
+[
+    {
+        "key": "shift+enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": {
+            "text": "\\\r\n"
+        },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "cmd+ctrl+c",
+        "command": "issue.copyGithubPermalink"
+    },
+    {
+        "key": "cmd+shift+c",
+        "command": "-workbench.action.terminal.openNativeConsole"
+    },
+    {
+        "key": "cmd+shift+c",
+        "command": "copyRelativeFilePath"
+    },
+    {
+        "key": "cmd+alt+p",
+        "command": "markdown.showPreview",
+        "when": "editorLangId == markdown"
+    }
+]

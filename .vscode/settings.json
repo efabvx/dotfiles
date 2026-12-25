@@ -87,6 +87,48 @@
   "typescript.updateImportsOnFileMove.enabled": "always",
   "explorer.confirmDragAndDrop": false,
   "git.suggestSmartCommit": false,
-  "security.promptForLocalFileProtocolHandling": false
+  "security.promptForLocalFileProtocolHandling": false,
+  // noctua から追加
+  "chat.editing.alwaysSaveWithGeneratedChanges": true,
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "explorer.confirmDelete": false,
+  "chat.agent.maxRequests": 100,
+  "git.autofetch": true,
+  "gitlens.views.scm.grouped.views": {
+    "commits": true,
+    "branches": true,
+    "remotes": false,
+    "stashes": true,
+    "tags": true,
+    "worktrees": true,
+    "contributors": true,
+    "fileHistory": false,
+    "repositories": true,
+    "searchAndCompare": false,
+    "launchpad": false
+  },
+  "spellright.language": [
+    "ja"
+  ],
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "コミットメッセージは日本語で生成してください。"
+    }
+  ],
+  "gitlens.ai.generateCommitMessage.customInstructions": "コミットメッセージは日本語で生成してください。",
+  "gitlens.ai.model": "openai:gpt-5-mini",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "gitlens.views.formats.commits.label": "${id|-} ${message}",
+  "gitlens.currentLine.fontFamily": "monospace",
+  "accessibility.signalOptions.volume": 0,
+  "githubPullRequests.pullBranch": "never",
+  "github.copilot.chat.useProjectTemplates": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "chat.viewSessions.orientation": "stacked",
+  "editor.wordWrap": "on",
+  "workbench.editor.pinnedTabSizing": "compact",
+  "window.density.editorTabHeight": "default",
+  "window.commandCenter": false,
+  "claudeCode.preferredLocation": "panel",
+  "editor.formatOnSave": true
 }
-

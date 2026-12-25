@@ -62,20 +62,8 @@ fi
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 info "パッケージをインストール中..."
 
-FORMULAS=(git vim ffmpeg poppler)
-CASKS=(wezterm visual-studio-code font-jetbrains-mono)
-
-brew tap homebrew/cask-fonts 2>/dev/null || true
-
-for f in "${FORMULAS[@]}"; do
-  brew list --formula "$f" &>/dev/null || brew install "$f"
-  log "$f"
-done
-
-for c in "${CASKS[@]}"; do
-  brew list --cask "$c" &>/dev/null || brew install --cask "$c"
-  log "$c"
-done
+# 手で入れたアプリがあると、その分だけ失敗する。残りの設定は続ける
+brew bundle --file="$DOTFILES_DIR/Brewfile" --no-upgrade || warn "入らなかった物があります。上の表示を確認してください"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # 4. dotfiles シンボリックリンク
@@ -83,9 +71,16 @@ done
 info "dotfiles をリンク中..."
 
 symlink "$DOTFILES_DIR/.zshrc"               "$HOME/.zshrc"
+symlink "$DOTFILES_DIR/.zprofile"            "$HOME/.zprofile"
+symlink "$DOTFILES_DIR/.gitconfig"           "$HOME/.gitconfig"
+symlink "$DOTFILES_DIR/.config/git/ignore"   "$HOME/.config/git/ignore"
+symlink "$DOTFILES_DIR/.config/mise/config.toml" "$HOME/.config/mise/config.toml"
 symlink "$DOTFILES_DIR/.vimrc"               "$HOME/.vimrc"
 symlink "$DOTFILES_DIR/.wezterm.lua"         "$HOME/.wezterm.lua"
-symlink "$DOTFILES_DIR/.vscode/settings.json" "$HOME/.vscode/settings.json"
+# VS Code が読むのは ~/.vscode ではなく、こちらのフォルダ
+VSCODE_USER="$HOME/Library/Application Support/Code/User"
+symlink "$DOTFILES_DIR/.vscode/settings.json"    "$VSCODE_USER/settings.json"
+symlink "$DOTFILES_DIR/.vscode/keybindings.json" "$VSCODE_USER/keybindings.json"
 symlink "$DOTFILES_DIR/.claude/settings.json" "$HOME/.claude/settings.json"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -100,4 +95,6 @@ echo "  次のステップ:"
 echo "  1. source ~/.zshrc   ← zsh 設定を即時適用"
 echo "  2. WezTerm を再起動"
 echo "  3. VS Code を再起動"
+echo "  4. ~/.gitconfig.local に [user] の email を書く"
+echo "  5. Mac 本体の設定も入れるなら bash macos.sh"
 echo ""
